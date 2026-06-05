@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0E1019">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>漢字部首 학습</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="app">
+
+  <!-- ══════════════════════════════════════
+       HEADER (홈 / 목록에서만 표시)
+  ══════════════════════════════════════ -->
+  <header id="app-header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <span class="header-kanji">漢</span>
+      </div>
+      <div class="header-text">
+        <span class="header-title">漢字部首</span>
+        <span class="header-sub">한자 부수 학습</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════
+       SCREEN: 홈 (미션)
+  ══════════════════════════════════════ -->
+  <div id="screen-home" class="screen active">
+
+    <!-- 전체 진행률 -->
+    <div class="overall-card">
+      <div class="overall-top">
+        <span class="overall-label">전체 진행률</span>
+        <span class="overall-count" id="overall-count">0 / 175</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" id="overall-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- 통계 -->
+    <div class="stats-row">
+      <div class="stat-box">
+        <span class="stat-val" id="stat-today">0</span>
+        <span class="stat-lbl">오늘 학습</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-val accent" id="stat-streak">0</span>
+        <span class="stat-lbl">연속 완료</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-val pass" id="stat-total-pass">0</span>
+        <span class="stat-lbl">총 완료</span>
+      </div>
+    </div>
+
+    <!-- 학습 일정 -->
+    <div class="section-label">학습 일정</div>
+    <div id="day-list" class="day-list"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SCREEN: 학습 (카드)
+  ══════════════════════════════════════ -->
+  <div id="screen-study" class="screen">
+
+    <!-- 상단 헤더 -->
+    <div class="study-top">
+      <button class="back-btn" id="back-btn" aria-label="뒤로">‹</button>
+      <div class="study-meta">
+        <span id="study-day-lbl">Day 1</span>
+        <span id="study-card-lbl" class="study-card-lbl">1 / 10</span>
+      </div>
+      <div class="streak-pill" id="streak-pill">🔥 0연속</div>
+    </div>
+
+    <!-- 진행 바 -->
+    <div class="study-bar-track">
+      <div class="study-bar-fill" id="study-bar-fill" style="width:0%"></div>
+    </div>
+
+    <!-- 카드 영역 -->
+    <div class="card-stage">
+      <div class="card" id="study-card">
+
+        <!-- 앞면 -->
+        <div class="card-face front">
+          <span class="role-badge" id="role-badge">뜻</span>
+          <span class="card-no" id="card-no">01</span>
+          <div class="kanji-display" id="kanji-front">日</div>
+          <div class="card-name" id="card-name">날 일</div>
+          <div class="card-pict" id="card-pict">태양의 둥근 모양을 본뜸</div>
+          <div class="flip-hint">탭하면 뒤집기 👆</div>
+        </div>
+
+        <!-- 뒷면 -->
+        <div class="card-face back">
+          <div class="kanji-display small" id="kanji-back">日</div>
+          <div class="readings-box">
+            <div class="reading-row">
+              <span class="r-label">音読み</span>
+              <span class="r-val" id="on-yomi">ニチ・ジツ</span>
+            </div>
+            <div class="reading-row">
+              <span class="r-label">訓読み</span>
+              <span class="r-val" id="kun-yomi">ひ・か</span>
+            </div>
+          </div>
+          <div class="words-list">
+            <div class="word-row" id="word-row-1">
+              <span class="w-kanji">日本</span>
+              <span class="w-reading">にほん</span>
+              <span class="w-meaning">일본</span>
+            </div>
+            <div class="word-row" id="word-row-2">
+              <span class="w-kanji">毎日</span>
+              <span class="w-reading">まいにち</span>
+              <span class="w-meaning">매일</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 스와이프 오버레이 -->
+        <div class="swipe-overlay pass-ov" id="pass-ov">PASS ✓</div>
+        <div class="swipe-overlay review-ov" id="review-ov">REVIEW ↩</div>
+      </div>
+    </div>
+
+    <!-- 액션 버튼 -->
+    <div class="action-row">
+      <button class="act-btn review-btn" id="btn-review">↩ 다시보기</button>
+      <button class="act-btn pass-btn"   id="btn-pass">완료 ✓</button>
+    </div>
+    <div class="swipe-guide">
+      <span>← 다시보기</span>
+      <span>완료 →</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SCREEN: 완료
+  ══════════════════════════════════════ -->
+  <div id="screen-complete" class="screen">
+    <div class="complete-wrap">
+      <div class="complete-emoji">🎉</div>
+      <div class="complete-title" id="complete-title">Day 1 완료!</div>
+
+      <div class="complete-stats">
+        <div class="cstat">
+          <span class="cstat-num pass" id="c-pass">0</span>
+          <span class="cstat-lbl">완료</span>
+        </div>
+        <div class="cstat-div"></div>
+        <div class="cstat">
+          <span class="cstat-num review" id="c-review">0</span>
+          <span class="cstat-lbl">다시보기</span>
+        </div>
+      </div>
+
+      <div class="complete-list" id="complete-list"></div>
+
+      <div class="complete-btns">
+        <button class="cplt-btn secondary" id="btn-retry">↩ 다시보기 카드만</button>
+        <button class="cplt-btn primary"   id="btn-home-from-complete">홈으로</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SCREEN: 전체 목록
+  ══════════════════════════════════════ -->
+  <div id="screen-list" class="screen">
+    <div class="filter-row">
+      <button class="filter-btn active" data-filter="all">전체</button>
+      <button class="filter-btn" data-filter="뜻">뜻 역할</button>
+      <button class="filter-btn" data-filter="소리">소리 역할</button>
+    </div>
+    <div id="radical-grid" class="radical-grid"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       하단 내비게이션
+  ══════════════════════════════════════ -->
+  <nav id="bottom-nav">
+    <button class="nav-btn active" data-screen="home">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      <span>미션</span>
+    </button>
+    <button class="nav-btn" data-screen="list">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+      </svg>
+      <span>목록</span>
+    </button>
+  </nav>
+
+</div><!-- /#app -->
+
+<!-- ══════════════════════════════════════
+     모달: 부수 상세
+══════════════════════════════════════ -->
+<div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+  <div class="modal-sheet">
+    <div class="modal-drag-handle"></div>
+    <button class="modal-close" id="modal-close" aria-label="닫기">✕</button>
+
+    <div class="modal-kanji" id="m-kanji">日</div>
+    <div class="modal-name"  id="m-name">날 일</div>
+    <div class="modal-role"  id="m-role">뜻</div>
+    <div class="modal-pict"  id="m-pict">태양의 둥근 모양을 본뜸</div>
+
+    <div class="readings-box modal-readings">
+      <div class="reading-row">
+        <span class="r-label">音読み</span>
+        <span class="r-val" id="m-on">ニチ・ジツ</span>
+      </div>
+      <div class="reading-row">
+        <span class="r-label">訓読み</span>
+        <span class="r-val" id="m-kun">ひ・か</span>
+      </div>
+    </div>
+
+    <div class="modal-words" id="m-words"></div>
+  </div>
+</div>
+
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
